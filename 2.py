@@ -4,7 +4,8 @@ from pyspark.sql import functions as F
 from pyspark.ml.feature import Tokenizer, NGram, MinHashLSH, CountVectorizer
 
 # ========== 环境配置（提前初始化，避免冲突） ==========
-os.environ["JAVA_HOME"] = "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+# os.environ["JAVA_HOME"] = "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+os.environ["JAVA_HOME"] = "/Users/kai/java/jdk-17.0.2.jdk/Contents/Home"
 
 def spark_text_deduplication():
     # ========== 1. 核心配置参数（集中管理，易调优） ==========
@@ -19,6 +20,7 @@ def spark_text_deduplication():
     spark = SparkSession.builder \
         .appName("MinimalDedup") \
         .master("local[*]") \
+        .config("spark.driver.bindAddress", "127.0.0.1") \
         .config("spark.sql.adaptive.enabled", "true") \
         .config("spark.sql.execution.arrow.pyspark.enabled", "true")  \
         .getOrCreate()
